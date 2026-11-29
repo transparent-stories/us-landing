@@ -153,6 +153,24 @@ summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue-dk)}
 details[open] summary::after{content:"–"}
 details p{margin-top:12px;color:var(--muted)}
 
+.vstack{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vrow{display:flex;gap:16px;align-items:flex-start;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:18px 20px}
+.vrow .ic{font-size:26px;line-height:1}
+.vrow b{display:block;font-size:17px;margin-bottom:3px}
+.vrow span{color:var(--muted);font-size:15px}
+.vrow.bonus{background:#FFF7E8;border-color:var(--sun);border-style:dashed}
+@media(max-width:760px){.vstack{grid-template-columns:1fr}}
+.platforms{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.platforms span{font-weight:700;color:var(--muted);margin-right:6px}
+.platforms b{background:#fff;border:1.5px solid #cfd3e3;border-radius:999px;padding:8px 14px;font-size:14px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.path{border:2px solid #E3B4B4;background:#FFF5F5;border-radius:var(--radius);padding:28px}
+.path h3{font-size:21px;margin-bottom:14px}
+.path ul{list-style:none;display:grid;gap:10px}
+.path li::before{content:"✕ ";color:#D64545;font-weight:900}
+.path.go{border-color:var(--green);background:#F0FDF4;box-shadow:6px 6px 0 var(--green)}
+.path.go li::before{content:"✓ ";color:var(--green)}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#B9BBD3;padding:46px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer a{color:#fff;font-weight:700;text-decoration:none}
@@ -220,6 +238,25 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <div class="ccard"><h3>Doing it in-house</h3><ul><li>Hiring takes months</li><li>Founder becomes the bottleneck</li><li>Creative fatigue sets in fast</li></ul><div class="res">Result: slow compounding</div></div>
       <div class="ccard win"><h3>Transparent Stories</h3><ul><li>Creative + ads + CRO + Amazon in one team</li><li>Live dashboard, your accounts</li><li>Revenue target with a guarantee</li></ul><div class="res">Result: predictable growth</div></div>
     </div>
+  </div>
+</section>
+
+<section id="stack" style="padding-top:20px">
+  <div class="wrap center">
+    <span class="eyebrow">Everything you get</span>
+    <h2 style="margin-top:16px">One team. Every lever that moves D2C revenue.</h2>
+    <p class="lead" style="margin-top:14px">Most brands pay 4 different vendors for this. You get it as one system, pointed at one number.</p>
+    <div class="vstack" style="text-align:left">
+      <div class="vrow"><span class="ic">🎬</span><div><b>20+ performance creatives every month</b><span>Founder Reels, real-customer moments, try-ons, UGC-style and static ads, scripted and edited for you.</span></div></div>
+      <div class="vrow"><span class="ic">🎯</span><div><b>Meta ads management</b><span>Account structure, testing framework, audience strategy and daily optimisation by a dedicated media buyer.</span></div></div>
+      <div class="vrow"><span class="ic">🛒</span><div><b>Amazon growth</b><span>Listing SEO, A+ content, main-image refresh and PPC restructure to lift conversion and rank.</span></div></div>
+      <div class="vrow"><span class="ic">📱</span><div><b>Product page &amp; checkout CRO</b><span>Pages that answer fit, fabric and sizing before customers ask, with a one-thumb mobile checkout.</span></div></div>
+      <div class="vrow"><span class="ic">🧠</span><div><b>Weekly content plan</b><span>The hook, the shot and the reason someone should care, ready for a one-cup-of-chai approval.</span></div></div>
+      <div class="vrow"><span class="ic">📊</span><div><b>Live revenue dashboard + weekly Loom</b><span>Spend, revenue and ROAS in real time, plus a 5-minute video every week on what we're doing next.</span></div></div>
+      <div class="vrow bonus"><span class="ic">🎁</span><div><b>Bonus: tracking &amp; pixel audit in week 1</b><span>Fix Pixel, CAPI and attribution so every dollar is measured correctly from day one.</span></div></div>
+      <div class="vrow bonus"><span class="ic">🎁</span><div><b>Bonus: messaging &amp; headline sprint</b><span>A sharp one-line positioning for your homepage, ads and listings.</span></div></div>
+    </div>
+    <div class="platforms"><span>We work across</span><b>Meta Ads</b><b>Instagram</b><b>Facebook</b><b>Amazon US &amp; UK</b><b>Shopify</b><b>WooCommerce</b></div>
   </div>
 </section>
 
@@ -305,6 +342,18 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
         <li>Don't want anyone looking at your numbers</li>
       </ul></div>
     </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:2px solid var(--navy)">
+  <div class="wrap center">
+    <span class="eyebrow">Your next 90 days</span>
+    <h2 style="margin-top:16px">You have two options.</h2>
+    <div class="paths" style="text-align:left">
+      <div class="path"><h3>Keep doing what you're doing</h3><ul><li>Same creatives, slowly fatiguing</li><li>Product pages that leak buyers</li><li>Agency reports you can't verify</li><li>Revenue stuck where it is</li></ul></div>
+      <div class="path go"><h3>Book a 30-minute call</h3><ul><li>See exactly where revenue is leaking</li><li>Leave with a 90-day plan to +$100K</li><li>Guarantee: hit it or we work free</li><li>Live dashboard, your accounts, no lock-in</li></ul><a class="btn" href="#book" style="margin-top:20px">Book my free growth call →</a></div>
+    </div>
+    <p style="margin-top:26px;font-weight:700;color:var(--muted)">⚡ We onboard only 4 new brands a month so every account gets senior attention.</p>
   </div>
 </section>
 
