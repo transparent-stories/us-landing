@@ -177,6 +177,19 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 .sticky-cta{display:none}
 @media(max-width:760px){.sticky-cta{display:block;position:fixed;bottom:14px;left:14px;right:14px;z-index:60}.sticky-cta .btn{width:100%;justify-content:center}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1272504081098433');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1272504081098433&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -401,6 +414,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 </footer>
 
 <div class="sticky-cta"><a class="btn" href="#book">Book your free growth call →</a></div>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('a[href="#book"]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','Contact',{content_name:'US home book CTA'});}});});</script>
 </body>
 </html>

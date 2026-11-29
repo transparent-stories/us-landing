@@ -133,6 +133,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 footer a{color:#CBD5E1;text-decoration:none}
 .fx{font-size:12px;color:#94A3B8;margin-top:16px}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1272504081098433');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1272504081098433&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -390,6 +403,7 @@ footer a{color:#CBD5E1;text-decoration:none}
     d.adPlatform=plats.join(', '); d.revenueCurrency=rc.value; d.adCurrency=ac.value; d.source='US 1% Club page';
     var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Saving…';
     var go=function(){
+      if(window.fbq){fbq('track','Lead',{content_name:'US 1% Club application'});}
       var u=new URL(CAL);
       document.getElementById('calLink').href=u.toString();
       f.style.display='none'; document.getElementById('done').style.display='block';
