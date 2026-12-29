@@ -464,7 +464,14 @@ src="https://www.facebook.com/tr?id=1272504081098433&ev=PageView&noscript=1"/></
 </footer>
 
 <div class="sticky-cta"><a class="btn" href="#book">Book your free growth call →</a></div>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();
+<script>
+(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];if(k.some(function(x){return q.get(x);})){var v={landingUrl:location.href};k.forEach(function(x){v[x]=q.get(x)||'';});sessionStorage.setItem('ts_utm',JSON.stringify(v));}}catch(e){}})();
+window.tsEnrich=function(d){var u={};try{u=JSON.parse(sessionStorage.getItem('ts_utm')||'{}');}catch(e){}
+  d.page=location.pathname;d.utmSource=u.utm_source||'';d.utmMedium=u.utm_medium||'';d.utmCampaign=u.utm_campaign||'';d.utmContent=u.utm_content||'';d.utmTerm=u.utm_term||'';d.landingUrl=u.landingUrl||location.href;
+  var r=d.monthlyRevenue||'';d.qualified=(r&&r!=='Pre-revenue'&&r.indexOf('Under ')!==0)?'Yes':'No';d.market=d.countryCode==='+91'?'India':'International';
+  d.eventId='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);return d;};
+window.tsLead=function(d,name){if(!window.fbq)return;fbq('track','Lead',{content_name:name},{eventID:d.eventId});if(d.qualified==='Yes'){fbq('trackCustom','QualifiedLead',{revenue_band:d.monthlyRevenue,market:d.market},{eventID:d.eventId+'-q'});}};
+document.getElementById('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('a[href="#book"]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','Contact',{content_name:'US home book CTA'});}});});
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbw1c_9Yc_tDd0ofCS9aCDkAyO3IHhKh0ywFWzmH16uoKLLf0twxsxxMiVn-kxiDSv15zw/exec';
@@ -480,11 +487,11 @@ document.querySelectorAll('a[href="#book"]').forEach(function(a){a.addEventListe
     d.source='US home - Book a call'+(camp?' | '+camp:'');
     var btn=document.getElementById('bfgo'); btn.disabled=true; btn.textContent='Saving…';
     var go=function(){
-      if(window.fbq){fbq('track','Lead',{content_name:'US home book-a-call form'});}
+      window.tsLead(d,'US home book-a-call form');
       f.style.display='none'; cal.src=cal.getAttribute('data-src'); cal.style.display='block'; document.getElementById('bcalfoot').style.display='block';
       document.getElementById('book').scrollIntoView({behavior:'smooth'});
     };
-    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(go,go);
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(window.tsEnrich(d))}).then(go,go);
   });
 })();
 </script>
