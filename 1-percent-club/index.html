@@ -379,6 +379,13 @@ src="https://www.facebook.com/tr?id=1272504081098433&ev=PageView&noscript=1"/></
 </div></footer>
 
 <script>
+(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];if(k.some(function(x){return q.get(x);})){var v={landingUrl:location.href};k.forEach(function(x){v[x]=q.get(x)||'';});sessionStorage.setItem('ts_utm',JSON.stringify(v));}}catch(e){}})();
+window.tsEnrich=function(d){var u={};try{u=JSON.parse(sessionStorage.getItem('ts_utm')||'{}');}catch(e){}
+  d.page=location.pathname;d.utmSource=u.utm_source||'';d.utmMedium=u.utm_medium||'';d.utmCampaign=u.utm_campaign||'';d.utmContent=u.utm_content||'';d.utmTerm=u.utm_term||'';d.landingUrl=u.landingUrl||location.href;
+  var r=d.monthlyRevenue||'';d.qualified=(r&&r!=='Pre-revenue'&&r.indexOf('Under ')!==0)?'Yes':'No';d.market=d.countryCode==='+91'?'India':'International';
+  d.eventId='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);return d;};
+window.tsLead=function(d,name){if(!window.fbq)return;fbq('track','Lead',{content_name:name},{eventID:d.eventId});if(d.qualified==='Yes'){fbq('trackCustom','QualifiedLead',{revenue_band:d.monthlyRevenue,market:d.market},{eventID:d.eventId+'-q'});}};
+
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbw1c_9Yc_tDd0ofCS9aCDkAyO3IHhKh0ywFWzmH16uoKLLf0twxsxxMiVn-kxiDSv15zw/exec';
   var CAL='https://calendar.google.com/calendar/appointments/schedules/AcZssZ2AQ63IWc-Xn_sLCSE0EW0UXxnwnu1kjYLiSnPKSUKPkL8JO-4Z2wpsNDxAPMah4zA6g9BbP5ix';
@@ -403,13 +410,13 @@ src="https://www.facebook.com/tr?id=1272504081098433&ev=PageView&noscript=1"/></
     d.adPlatform=plats.join(', '); d.revenueCurrency=rc.value; d.adCurrency=ac.value; d.source='US 1% Club page';
     var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Saving…';
     var go=function(){
-      if(window.fbq){fbq('track','Lead',{content_name:'US 1% Club application'});}
+      window.tsLead(d,'US 1% Club application');
       var u=new URL(CAL);
       document.getElementById('calLink').href=u.toString();
       f.style.display='none'; document.getElementById('done').style.display='block';
       setTimeout(function(){location.href=u.toString();},1200);
     };
-    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(go,go);
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(window.tsEnrich(d))}).then(go,go);
   });
 })();
 </script>
